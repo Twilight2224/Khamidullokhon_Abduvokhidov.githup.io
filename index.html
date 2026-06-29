@@ -1,0 +1,1085 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Khamidullokhon Abduvokhidov — AI/ML &amp; Quantitative Analyst</title>
+<meta name="description" content="Portfolio of Khamidullokhon Abduvokhidov — an emerging AI/ML and quantitative analysis professional based in Tashkent, Uzbekistan." />
+
+<!-- Favicon: simple inline monogram, no external asset needed -->
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230a0e1a'/%3E%3Ctext x='32' y='42' font-family='Arial' font-weight='700' font-size='28' fill='%2322d3ee' text-anchor='middle'%3EKA%3C/text%3E%3C/svg%3E" />
+
+<!-- Fonts: Space Grotesk for display headings, Inter for body copy, JetBrains Mono for every numeric/stat value -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+
+<style>
+  /* =========================================================
+     DESIGN TOKENS
+     Dark, midnight-navy base · single electric-teal accent ·
+     authentic bronze/silver medal tones for the two real medals.
+     ========================================================= */
+  :root{
+    --bg:            #0a0e1a;
+    --bg-elevated:   #10172a;
+    --bg-elevated-2: #151d33;
+    --border:        rgba(148,163,184,0.14);
+    --border-strong: rgba(148,163,184,0.26);
+
+    --text-primary:   #f1f5f9;
+    --text-secondary: #93a0b8;
+    --text-tertiary:  #5f6a82;
+
+    --accent:      #22d3ee;
+    --accent-dim:  rgba(34,211,238,0.12);
+    --accent-line: rgba(34,211,238,0.35);
+    --accent-deep: #0e7490;
+    --accent-blue: #3b82f6;
+
+    --bronze: #c9824a;
+    --bronze-dim: rgba(201,130,74,0.14);
+    --silver: #c4cdd9;
+    --silver-dim: rgba(196,205,217,0.12);
+
+    --font-display: 'Space Grotesk', sans-serif;
+    --font-body:    'Inter', sans-serif;
+    --font-mono:    'JetBrains Mono', monospace;
+
+    --radius-sm: 8px;
+    --radius-md: 14px;
+    --radius-lg: 20px;
+
+    --container: 1120px;
+    --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  /* =========================================================
+     RESET & BASE
+     ========================================================= */
+  *,*::before,*::after{ box-sizing: border-box; }
+  html{ scroll-behavior: smooth; }
+  body{
+    margin: 0;
+    background: radial-gradient(circle at 18% -8%, rgba(34,211,238,0.10), transparent 42%),
+                radial-gradient(circle at 100% 30%, rgba(59,130,246,0.06), transparent 45%),
+                var(--bg);
+    color: var(--text-primary);
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1,h2,h3,h4{
+    font-family: var(--font-display);
+    font-weight: 600;
+    line-height: 1.15;
+    margin: 0;
+    letter-spacing: -0.01em;
+  }
+  p{ margin: 0; color: var(--text-secondary); }
+  a{ color: inherit; text-decoration: none; }
+  ul{ margin: 0; padding: 0; list-style: none; }
+  img,svg{ display: block; max-width: 100%; }
+  button{ font-family: inherit; cursor: pointer; }
+
+  /* Visible keyboard focus everywhere — accessibility floor */
+  a:focus-visible, button:focus-visible{
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  /* Thin, on-brand scrollbar (progressive enhancement only) */
+  html{ scrollbar-width: thin; scrollbar-color: var(--accent-deep) var(--bg); }
+  ::-webkit-scrollbar{ width: 10px; }
+  ::-webkit-scrollbar-track{ background: var(--bg); }
+  ::-webkit-scrollbar-thumb{ background: var(--bg-elevated-2); border-radius: 8px; }
+
+  .container{
+    max-width: var(--container);
+    margin: 0 auto;
+    padding: 0 clamp(20px, 5vw, 40px);
+  }
+
+  .eyebrow{
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent);
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .eyebrow::before{
+    content: "";
+    width: 18px; height: 1px;
+    background: var(--accent);
+  }
+
+  .skip-link{
+    position: absolute; left: -999px; top: 0;
+    background: var(--accent); color: #04181d;
+    padding: 10px 16px; border-radius: var(--radius-sm);
+    font-weight: 600; z-index: 200;
+  }
+  .skip-link:focus{ left: 12px; top: 12px; }
+
+  /* =========================================================
+     BUTTONS
+     ========================================================= */
+  .btn{
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 13px 24px;
+    border-radius: var(--radius-sm);
+    font-weight: 600;
+    font-size: 0.95rem;
+    border: 1px solid transparent;
+    transition: transform 180ms var(--ease), box-shadow 180ms var(--ease), background 180ms var(--ease), border-color 180ms var(--ease);
+  }
+  .btn-primary{
+    background: linear-gradient(135deg, var(--accent), var(--accent-blue));
+    color: #04181d;
+  }
+  .btn-primary:hover{
+    transform: translateY(-2px);
+    box-shadow: 0 10px 30px -10px rgba(34,211,238,0.55);
+  }
+  .btn-secondary{
+    background: transparent;
+    border-color: var(--border-strong);
+    color: var(--text-primary);
+  }
+  .btn-secondary:hover{
+    border-color: var(--accent-line);
+    background: var(--accent-dim);
+    transform: translateY(-2px);
+  }
+
+  /* =========================================================
+     NAV — sticky glassmorphism bar
+     ========================================================= */
+  .nav{
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(10,14,26,0.55);
+    backdrop-filter: blur(14px) saturate(140%);
+    -webkit-backdrop-filter: blur(14px) saturate(140%);
+    border-bottom: 1px solid transparent;
+    transition: background 250ms var(--ease), border-color 250ms var(--ease);
+  }
+  .nav.scrolled{
+    background: rgba(10,14,26,0.82);
+    border-bottom-color: var(--border);
+  }
+  .nav-inner{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 16px;
+    padding-bottom: 16px;
+  }
+  .logo{
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1.15rem;
+    color: var(--text-primary);
+  }
+  .logo span{ color: var(--accent); }
+
+  .nav-links{
+    display: flex;
+    align-items: center;
+    gap: 30px;
+  }
+  .nav-link{
+    font-size: 0.92rem;
+    color: var(--text-secondary);
+    position: relative;
+    padding: 4px 0;
+    transition: color 160ms var(--ease);
+  }
+  .nav-link::after{
+    content: "";
+    position: absolute;
+    left: 0; bottom: -2px;
+    width: 0; height: 1px;
+    background: var(--accent);
+    transition: width 200ms var(--ease);
+  }
+  .nav-link:hover, .nav-link.active{ color: var(--text-primary); }
+  .nav-link.active::after{ width: 100%; }
+
+  .nav-cta{ display: none; }
+  .nav-toggle{
+    display: none;
+    background: none;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-sm);
+    width: 40px; height: 40px;
+    color: var(--text-primary);
+    align-items: center;
+    justify-content: center;
+  }
+  .nav-panel{ display: none; }
+
+  /* =========================================================
+     HERO
+     ========================================================= */
+  .hero{
+    position: relative;
+    overflow: hidden;
+    padding-top: clamp(90px, 16vh, 150px);
+    padding-bottom: clamp(70px, 12vh, 110px);
+    border-bottom: 1px solid var(--border);
+  }
+  .hero-canvas{
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0.8;
+    pointer-events: none;
+  }
+  .hero-inner{
+    position: relative;
+    z-index: 2;
+    max-width: 760px;
+  }
+  .hero h1{
+    font-size: clamp(2.4rem, 5.6vw, 4.1rem);
+    margin: 18px 0 14px;
+  }
+  .hero-sub{
+    font-family: var(--font-display);
+    font-size: clamp(1.05rem, 2vw, 1.3rem);
+    color: var(--text-primary);
+    margin-bottom: 16px;
+  }
+  .hero-sub .accent{ color: var(--accent); }
+  .hero-body{
+    max-width: 560px;
+    font-size: 1.02rem;
+    margin-bottom: 34px;
+  }
+  .hero-actions{
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+  .hero-location{
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 36px;
+    font-size: 0.85rem;
+    color: var(--text-tertiary);
+    font-family: var(--font-mono);
+  }
+  .hero-location svg{ width: 14px; height: 14px; flex-shrink: 0; }
+
+  /* =========================================================
+     SECTION SCAFFOLDING
+     ========================================================= */
+  .section{ padding: clamp(64px, 10vw, 110px) 0; }
+  .section.alt{ background: var(--bg-elevated); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+  .section-head{ max-width: 620px; margin-bottom: 48px; }
+  .section-head h2{ font-size: clamp(1.7rem, 3.4vw, 2.3rem); margin-top: 14px; }
+  .section-head p{ margin-top: 12px; font-size: 1.02rem; }
+
+  .reveal{ opacity: 0; transform: translateY(18px); transition: opacity 600ms var(--ease), transform 600ms var(--ease); }
+  .reveal.visible{ opacity: 1; transform: translateY(0); }
+
+  /* =========================================================
+     HIGHLIGHTS — metrics grid with literal medal badges
+     ========================================================= */
+  .metrics-grid{
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 18px;
+  }
+  .metric-card{
+    background: var(--bg-elevated-2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 26px 24px;
+    transition: border-color 200ms var(--ease), transform 200ms var(--ease);
+  }
+  .section:not(.alt) .metric-card{ background: var(--bg-elevated); }
+  .metric-card:hover{ border-color: var(--accent-line); transform: translateY(-3px); }
+
+  .metric-top{ display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+  .metric-value{
+    font-family: var(--font-mono);
+    font-weight: 700;
+    font-size: 2.1rem;
+    color: var(--text-primary);
+    line-height: 1;
+  }
+  .metric-value .unit{ font-size: 1.1rem; color: var(--text-secondary); font-weight: 500; }
+
+  /* Medal badge — ribbon + disc, coloured to the real medal tier earned */
+  .medal{
+    width: 38px; height: 38px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    font-weight: 700;
+    border: 1px solid;
+  }
+  .medal.bronze{ background: var(--bronze-dim); border-color: var(--bronze); color: var(--bronze); }
+  .medal.silver{ background: var(--silver-dim); border-color: var(--silver); color: var(--silver); }
+
+  .metric-label{ margin-top: 10px; font-weight: 600; color: var(--text-primary); font-size: 0.95rem; }
+  .metric-detail{ margin-top: 4px; font-size: 0.86rem; color: var(--text-tertiary); }
+
+  /* =========================================================
+     SKILLS — categorised tag chips (no percentage bars)
+     ========================================================= */
+  .skills-grid{
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 20px;
+  }
+  .skill-card{
+    background: var(--bg-elevated-2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 26px;
+  }
+  .section:not(.alt) .skill-card{ background: var(--bg-elevated); }
+  .skill-card h3{ font-size: 1.05rem; margin-bottom: 6px; }
+  .skill-card .skill-note{ font-size: 0.84rem; color: var(--text-tertiary); margin-bottom: 16px; }
+  .tag-row{ display: flex; flex-wrap: wrap; gap: 9px; }
+  .tag{
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    padding: 7px 13px;
+    border-radius: 999px;
+    border: 1px solid var(--border-strong);
+    color: var(--text-secondary);
+    background: rgba(255,255,255,0.02);
+    transition: border-color 160ms var(--ease), color 160ms var(--ease), background 160ms var(--ease);
+  }
+  .tag:hover{ border-color: var(--accent-line); color: var(--text-primary); background: var(--accent-dim); }
+
+  /* =========================================================
+     JOURNEY — chronological timeline (real dates, real order)
+     ========================================================= */
+  .timeline{ position: relative; }
+  .timeline::before{
+    content: "";
+    position: absolute;
+    left: 18px; top: 6px; bottom: 6px;
+    width: 1px;
+    background: linear-gradient(to bottom, transparent, var(--border-strong) 4%, var(--border-strong) 96%, transparent);
+  }
+  .timeline-item{
+    position: relative;
+    padding-left: 50px;
+    margin-bottom: 36px;
+  }
+  .timeline-item:last-child{ margin-bottom: 0; }
+  .timeline-dot{
+    position: absolute;
+    left: 11px; top: 5px;
+    width: 15px; height: 15px;
+    border-radius: 50%;
+    background: var(--bg);
+    border: 2px solid var(--accent);
+  }
+  .timeline-item.is-medal .timeline-dot{ border-color: var(--bronze); }
+  .timeline-item.is-medal.silver .timeline-dot{ border-color: var(--silver); }
+
+  .timeline-date{
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    color: var(--accent);
+    letter-spacing: 0.04em;
+  }
+  .timeline-title{ font-size: 1.08rem; margin: 6px 0 2px; color: var(--text-primary); font-weight: 600; }
+  .timeline-org{ font-size: 0.88rem; color: var(--text-tertiary); margin-bottom: 8px; }
+  .timeline-desc{ font-size: 0.94rem; max-width: 600px; }
+  .timeline-tag{
+    display: inline-block;
+    margin-top: 10px;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    padding: 4px 10px;
+    border-radius: 999px;
+  }
+  .timeline-tag.bronze{ background: var(--bronze-dim); color: var(--bronze); }
+  .timeline-tag.silver{ background: var(--silver-dim); color: var(--silver); }
+
+  /* =========================================================
+     EDUCATION
+     ========================================================= */
+  .edu-grid{ display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+  .edu-card{
+    background: var(--bg-elevated-2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 28px;
+  }
+  .section:not(.alt) .edu-card{ background: var(--bg-elevated); }
+  .edu-dates{ font-family: var(--font-mono); font-size: 0.76rem; color: var(--accent); letter-spacing: 0.04em; }
+  .edu-card h3{ font-size: 1.15rem; margin: 10px 0 4px; }
+  .edu-credential{ font-size: 0.92rem; color: var(--text-secondary); margin-bottom: 14px; }
+  .edu-credential strong{ color: var(--text-primary); }
+  .edu-modules{ display: flex; flex-wrap: wrap; gap: 7px; }
+  .edu-modules .tag{ font-size: 0.74rem; padding: 5px 11px; }
+
+  /* =========================================================
+     FOOTER / CONTACT
+     ========================================================= */
+  .footer{
+    padding: clamp(70px, 11vw, 100px) 0 40px;
+    border-top: 1px solid var(--border);
+    background: var(--bg-elevated);
+  }
+  .footer-head{ max-width: 560px; margin-bottom: 40px; }
+  .footer-head h2{ font-size: clamp(1.7rem, 3.4vw, 2.3rem); margin-top: 14px; }
+  .footer-head p{ margin-top: 12px; }
+
+  .contact-grid{
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 16px;
+    margin-bottom: 50px;
+  }
+  .contact-link{
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 18px 20px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    background: var(--bg-elevated-2);
+    transition: border-color 180ms var(--ease), transform 180ms var(--ease);
+  }
+  .contact-link:hover{ border-color: var(--accent-line); transform: translateY(-2px); }
+  .contact-icon{
+    width: 38px; height: 38px;
+    border-radius: var(--radius-sm);
+    background: var(--accent-dim);
+    color: var(--accent);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .contact-icon svg{ width: 18px; height: 18px; }
+  .contact-text-label{ font-size: 0.74rem; color: var(--text-tertiary); text-transform: uppercase; letter-spacing: 0.06em; }
+  .contact-text-value{ font-size: 0.96rem; color: var(--text-primary); font-weight: 500; margin-top: 2px; word-break: break-word; }
+
+  .footer-bottom{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding-top: 28px;
+    border-top: 1px solid var(--border);
+    font-size: 0.84rem;
+    color: var(--text-tertiary);
+  }
+  .footer-bottom a{ color: var(--text-tertiary); transition: color 160ms var(--ease); }
+  .footer-bottom a:hover{ color: var(--accent); }
+
+  /* =========================================================
+     RESPONSIVE
+     ========================================================= */
+  @media (max-width: 860px){
+    .nav-links{
+      position: absolute;
+      top: 100%; left: 0; right: 0;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 4px;
+      background: rgba(10,14,26,0.96);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+      padding: 10px clamp(20px,5vw,40px) 20px;
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 260ms var(--ease);
+    }
+    .nav-links.open{ max-height: 360px; }
+    .nav-link{ padding: 10px 0; width: 100%; }
+    .nav-toggle{ display: flex; }
+  }
+  @media (min-width: 861px){
+    .nav-cta{ display: inline-flex; }
+  }
+  @media (max-width: 600px){
+    .timeline::before{ left: 14px; }
+    .timeline-item{ padding-left: 38px; }
+    .timeline-dot{ left: 7px; }
+  }
+
+  /* Respect reduced-motion preference fully */
+  @media (prefers-reduced-motion: reduce){
+    html{ scroll-behavior: auto; }
+    *{ transition-duration: 0.001ms !important; animation-duration: 0.001ms !important; }
+    .reveal{ opacity: 1; transform: none; }
+  }
+</style>
+</head>
+<body>
+
+<a href="#main" class="skip-link">Skip to content</a>
+
+<!-- =========================================================
+     NAVIGATION — sticky, glassmorphism, active-section aware
+     ========================================================= -->
+<nav class="nav" id="nav">
+  <div class="container nav-inner">
+    <a href="#top" class="logo">Khamidullokhon<span>.</span></a>
+    <ul class="nav-links" id="nav-panel">
+      <li><a href="#highlights" class="nav-link">Highlights</a></li>
+      <li><a href="#skills" class="nav-link">Skills</a></li>
+      <li><a href="#journey" class="nav-link">Journey</a></li>
+      <li><a href="#education" class="nav-link">Education</a></li>
+      <li><a href="#contact" class="nav-link">Contact</a></li>
+    </ul>
+    <a href="#contact" class="btn btn-primary nav-cta">Contact Me</a>
+    <button class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
+      <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M2 4.5h14M2 9h14M2 13.5h14"/></svg>
+    </button>
+  </div>
+</nav>
+
+<!-- =========================================================
+     HERO
+     ========================================================= -->
+<header class="hero" id="top">
+  <canvas class="hero-canvas" id="network-canvas" aria-hidden="true"></canvas>
+  <div class="container hero-inner">
+    <span class="eyebrow">AI / ML &middot; Mathematics &middot; Quantitative Analysis</span>
+    <h1>Khamidullokhon Abduvokhidov</h1>
+    <p class="hero-sub">Mathematics-first machine learning, <span class="accent">built one model at a time.</span></p>
+    <p class="hero-body">
+      A foundation-level student in quantitative methods and visual programming, with competition-tested
+      mathematics and physics, hands-on Python data science work, and an active machine learning course
+      underway in Tashkent.
+    </p>
+    <div class="hero-actions">
+      <a href="#journey" class="btn btn-primary">Explore My Work</a>
+      <a href="#contact" class="btn btn-secondary">Contact Me</a>
+    </div>
+    <div class="hero-location">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-7-7.4-7-12a7 7 0 1 1 14 0c0 4.6-7 12-7 12Z"/><circle cx="12" cy="9" r="2.5"/></svg>
+      Tashkent, Uzbekistan
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- =========================================================
+       HIGHLIGHTS — top test scores & honours as a metrics grid
+       ========================================================= -->
+  <section class="section" id="highlights">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">Highlights</span>
+        <h2>Numbers that mark the path so far</h2>
+        <p>Standardised test results and honours earned through competition and coursework.</p>
+      </div>
+
+      <div class="metrics-grid">
+
+        <div class="metric-card reveal">
+          <div class="metric-top">
+            <div class="metric-value" data-target="1490" data-decimals="0">0<span class="unit">/1600</span></div>
+          </div>
+          <div class="metric-label">SAT</div>
+          <div class="metric-detail">97th percentile overall &middot; Math 790 (99th) &middot; R&amp;W 700 (93rd)</div>
+        </div>
+
+        <div class="metric-card reveal">
+          <div class="metric-top">
+            <div class="metric-value" data-target="8.0" data-decimals="1">0.0<span class="unit">/9.0</span></div>
+          </div>
+          <div class="metric-label">IELTS Academic</div>
+          <div class="metric-detail">CEFR C1 &middot; Listening 9.0 &middot; Reading 8.5 &middot; April 2025</div>
+        </div>
+
+        <div class="metric-card reveal">
+          <div class="metric-top">
+            <div class="metric-value">Bronze</div>
+            <div class="medal bronze">III</div>
+          </div>
+          <div class="metric-label">International Physics Competition</div>
+          <div class="metric-detail">Top 10% &middot; Final Round 2025 &middot; 24/30 points</div>
+        </div>
+
+        <div class="metric-card reveal">
+          <div class="metric-top">
+            <div class="metric-value">Silver</div>
+            <div class="medal silver">II</div>
+          </div>
+          <div class="metric-label">Intl. Youth Math Challenge</div>
+          <div class="metric-detail">Top 7% &middot; Final Round 2023 &middot; 16/20 points</div>
+        </div>
+
+        <div class="metric-card reveal">
+          <div class="metric-top">
+            <div class="metric-value">Merit</div>
+          </div>
+          <div class="metric-label">WIUT Foundation Certificate</div>
+          <div class="metric-detail">International Foundation Studies &middot; May 2026</div>
+        </div>
+
+        <div class="metric-card reveal">
+          <div class="metric-top">
+            <div class="metric-value">Honours</div>
+          </div>
+          <div class="metric-label">ALWIUT Lyceum Diploma</div>
+          <div class="metric-detail">Specialisation in Exact Sciences &middot; 2025</div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       TECHNICAL SKILLS — categorised tag chips, no percentage bars
+       ========================================================= -->
+  <section class="section alt" id="skills">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">Technical Skills</span>
+        <h2>Tools built through practice, not just theory</h2>
+        <p>Skills developed across coursework, independent projects, and the AWE Academy mentorship.</p>
+      </div>
+
+      <div class="skills-grid">
+
+        <div class="skill-card reveal">
+          <h3>Python Data Science Stack</h3>
+          <p class="skill-note">Primary toolkit for applied analysis</p>
+          <div class="tag-row">
+            <span class="tag">pandas</span>
+            <span class="tag">scikit-learn</span>
+            <span class="tag">NumPy</span>
+            <span class="tag">Jupyter / Colab</span>
+          </div>
+        </div>
+
+        <div class="skill-card reveal">
+          <h3>Quantitative Core Competencies</h3>
+          <p class="skill-note">Methods applied to real datasets</p>
+          <div class="tag-row">
+            <span class="tag">Regression modelling</span>
+            <span class="tag">Feature engineering</span>
+            <span class="tag">Classification metrics</span>
+            <span class="tag">Data visualisation</span>
+          </div>
+        </div>
+
+        <div class="skill-card reveal">
+          <h3>Foundations</h3>
+          <p class="skill-note">Where the algorithmic thinking started</p>
+          <div class="tag-row">
+            <span class="tag">C programming</span>
+          </div>
+        </div>
+
+        <div class="skill-card reveal">
+          <h3>Design</h3>
+          <p class="skill-note">From a junior design internship</p>
+          <div class="tag-row">
+            <span class="tag">Canva</span>
+            <span class="tag">Graphic design</span>
+          </div>
+        </div>
+
+        <div class="skill-card reveal">
+          <h3>Languages</h3>
+          <p class="skill-note">Working &amp; native fluency</p>
+          <div class="tag-row">
+            <span class="tag">Uzbek — Native</span>
+            <span class="tag">English — Fluent (IELTS 8.0)</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       JOURNEY — chronological timeline, real dates encode order
+       ========================================================= -->
+  <section class="section" id="journey">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">Journey</span>
+        <h2>A path shaped by competitions and practice</h2>
+        <p>Nine years of consistent, compounding work — from first C programs to an active AI &amp; ML course.</p>
+      </div>
+
+      <div class="timeline">
+
+        <div class="timeline-item reveal">
+          <span class="timeline-dot"></span>
+          <div class="timeline-date">NOV 2019 — FEB 2020</div>
+          <h3 class="timeline-title">Programming, C Language</h3>
+          <div class="timeline-org">Self-directed study</div>
+          <p class="timeline-desc">Learned programming fundamentals; developed algorithmic thinking and problem-solving skills.</p>
+        </div>
+
+        <div class="timeline-item reveal">
+          <span class="timeline-dot"></span>
+          <div class="timeline-date">SEP 2022 — JUN 2025</div>
+          <h3 class="timeline-title">Self-Study in Mathematics</h3>
+          <div class="timeline-org">AWE Academy</div>
+          <p class="timeline-desc">Studied under a mentor to master advanced mathematics over nearly three years.</p>
+        </div>
+
+        <div class="timeline-item is-medal reveal">
+          <span class="timeline-dot"></span>
+          <div class="timeline-date">SEP — NOV 2023</div>
+          <h3 class="timeline-title">International Youth Math Challenge</h3>
+          <div class="timeline-org">IYMC</div>
+          <p class="timeline-desc">Silver Medal in the Final Round 2023 — top 7% of all participants, scoring 16/20 on a supervised exam.</p>
+          <span class="timeline-tag silver">Silver Medal</span>
+        </div>
+
+        <div class="timeline-item reveal">
+          <span class="timeline-dot"></span>
+          <div class="timeline-date">OCT 2023 — DEC 2024</div>
+          <h3 class="timeline-title">Physics Olympiads</h3>
+          <div class="timeline-org">Lyceum &amp; regional level</div>
+          <p class="timeline-desc">1st place at lyceum level and 2nd place at regional level.</p>
+        </div>
+
+        <div class="timeline-item reveal">
+          <span class="timeline-dot"></span>
+          <div class="timeline-date">MAR 2024</div>
+          <h3 class="timeline-title">Ibrat Debate Club</h3>
+          <div class="timeline-org">Competitive debate</div>
+          <p class="timeline-desc">Researched assigned topics and built evidence-based arguments as part of a winning debate team.</p>
+        </div>
+
+        <div class="timeline-item reveal">
+          <span class="timeline-dot"></span>
+          <div class="timeline-date">AUG — OCT 2024</div>
+          <h3 class="timeline-title">Design Internship</h3>
+          <div class="timeline-org">Hogwarts Media</div>
+          <p class="timeline-desc">Junior Canva designer; managed tasks and deadlines within a collaborative team.</p>
+        </div>
+
+        <div class="timeline-item reveal">
+          <span class="timeline-dot"></span>
+          <div class="timeline-date">OCT — NOV 2024</div>
+          <h3 class="timeline-title">Brawl Physics Challenge</h3>
+          <div class="timeline-org">International online competition</div>
+          <p class="timeline-desc">Led a team of three, organising preparation and practice sessions throughout the competition.</p>
+        </div>
+
+        <div class="timeline-item is-medal reveal">
+          <span class="timeline-dot"></span>
+          <div class="timeline-date">APR 2025</div>
+          <h3 class="timeline-title">International Physics Competition</h3>
+          <div class="timeline-org">IPhyC</div>
+          <p class="timeline-desc">Bronze Medal in the Final Round 2025 — top 10% of all participants, scoring 24/30 on a supervised exam.</p>
+          <span class="timeline-tag bronze">Bronze Medal</span>
+        </div>
+
+        <div class="timeline-item reveal">
+          <span class="timeline-dot"></span>
+          <div class="timeline-date">APR 2026 — PRESENT</div>
+          <h3 class="timeline-title">AI &amp; Machine Learning Course</h3>
+          <div class="timeline-org">IT Park, Tashkent</div>
+          <p class="timeline-desc">Ongoing structured course covering AI foundations and machine learning, expected to conclude August 2026.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       EDUCATION
+       ========================================================= -->
+  <section class="section alt" id="education">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">Education</span>
+        <h2>Academic foundation</h2>
+        <p>Formal education across secondary, lyceum, and foundation-year study in Tashkent and Andijan.</p>
+      </div>
+
+      <div class="edu-grid">
+
+        <div class="edu-card reveal">
+          <div class="edu-dates">SEP 2025 — MAY 2026</div>
+          <h3>Westminster International University in Tashkent</h3>
+          <p class="edu-credential"><strong>Foundation Certificate</strong>, International Foundation Studies — awarded with Merit (20 May 2026)</p>
+          <div class="edu-modules">
+            <span class="tag">Quantitative Methods</span>
+            <span class="tag">Visual Programming</span>
+            <span class="tag">Essential Web</span>
+            <span class="tag">Academic Communication Skills</span>
+            <span class="tag">Professional Skills &amp; Employability</span>
+            <span class="tag">Critical Thinking &amp; Citizenship</span>
+          </div>
+        </div>
+
+        <div class="edu-card reveal">
+          <div class="edu-dates">SEP 2023 — JUN 2025</div>
+          <h3>Academic Lyceum of WIUT (ALWIUT)</h3>
+          <p class="edu-credential"><strong>Lyceum Diploma with Honours</strong> — Specialisation in Exact Sciences</p>
+        </div>
+
+        <div class="edu-card reveal">
+          <div class="edu-dates">JUN 2023</div>
+          <h3>Secondary School No. 37</h3>
+          <p class="edu-credential">Izboskan District, Andijan Region — <strong>Certificate of Basic Secondary Education</strong> (Grade 9), all 21 subjects graded "Excellent"</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- =========================================================
+     CONTACT FOOTER
+     ========================================================= -->
+<footer class="footer" id="contact">
+  <div class="container">
+    <div class="footer-head reveal">
+      <span class="eyebrow">Contact</span>
+      <h2>Let's connect</h2>
+      <p>Open to conversations about AI/ML programmes, research opportunities, and quantitative work.</p>
+    </div>
+
+    <div class="contact-grid">
+
+      <a class="contact-link reveal" href="mailto:rasamaha269@gmail.com">
+        <span class="contact-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 5h18v14H3z"/><path d="M3 6l9 7 9-7"/></svg>
+        </span>
+        <span>
+          <span class="contact-text-label">Email</span>
+          <span class="contact-text-value">rasamaha269@gmail.com</span>
+        </span>
+      </a>
+
+      <a class="contact-link reveal" href="tel:+998888393545">
+        <span class="contact-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z"/></svg>
+        </span>
+        <span>
+          <span class="contact-text-label">Phone</span>
+          <span class="contact-text-value">+998 88 839 35 45</span>
+        </span>
+      </a>
+
+      <!-- Placeholder — replace href="#" with the real LinkedIn profile URL -->
+      <a class="contact-link reveal" href="#" aria-label="LinkedIn profile (add URL)">
+        <span class="contact-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M7 10v7M7 7v.01M11 17v-4.5a2 2 0 0 1 4 0V17m0 0v-7"/></svg>
+        </span>
+        <span>
+          <span class="contact-text-label">LinkedIn</span>
+          <span class="contact-text-value">Add profile URL</span>
+        </span>
+      </a>
+
+      <!-- Placeholder — replace href="#" with the real GitHub profile URL -->
+      <a class="contact-link reveal" href="#" aria-label="GitHub profile (add URL)">
+        <span class="contact-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.89 1.52 2.34 1.08 2.91.83.09-.65.35-1.08.63-1.33-2.22-.25-4.56-1.11-4.56-4.94 0-1.09.39-1.99 1.03-2.69-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02a9.6 9.6 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.6 1.03 2.69 0 3.84-2.34 4.69-4.57 4.94.36.31.68.92.68 1.85v2.74c0 .26.18.58.69.48A10 10 0 0 0 12 2Z"/></svg>
+        </span>
+        <span>
+          <span class="contact-text-label">GitHub</span>
+          <span class="contact-text-value">Add profile URL</span>
+        </span>
+      </a>
+
+    </div>
+
+    <div class="footer-bottom">
+      <span>&copy; 2026 Khamidullokhon Abduvokhidov</span>
+      <a href="#top">Back to top ↑</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* =========================================================
+   1. Reduced-motion preference — checked once, used everywhere
+   ========================================================= */
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* =========================================================
+   2. Hero background — faint animated neural-network canvas
+      A literal, understated nod to AI/ML rather than a generic
+      gradient blob. Nodes drift slowly; lines connect nearby ones.
+   ========================================================= */
+(function initNetworkCanvas(){
+  const canvas = document.getElementById('network-canvas');
+  if(!canvas) return;
+  const ctx = canvas.getContext('2d');
+  let width, height, nodes;
+
+  function resize(){
+    const rect = canvas.parentElement.getBoundingClientRect();
+    width = canvas.width = rect.width;
+    height = canvas.height = rect.height;
+    const count = Math.max(18, Math.min(55, Math.floor((width * height) / 26000)));
+    nodes = Array.from({ length: count }, () => ({
+      x: Math.random() * width,
+      y: Math.random() * height,
+      vx: (Math.random() - 0.5) * 0.22,
+      vy: (Math.random() - 0.5) * 0.22
+    }));
+  }
+
+  function frame(){
+    ctx.clearRect(0, 0, width, height);
+
+    if(!reduceMotion){
+      for(const n of nodes){
+        n.x += n.vx;
+        n.y += n.vy;
+        if(n.x < 0 || n.x > width)  n.vx *= -1;
+        if(n.y < 0 || n.y > height) n.vy *= -1;
+      }
+    }
+
+    // Connect nearby nodes — opacity fades with distance
+    for(let i = 0; i < nodes.length; i++){
+      for(let j = i + 1; j < nodes.length; j++){
+        const a = nodes[i], b = nodes[j];
+        const dx = a.x - b.x, dy = a.y - b.y;
+        const dist = Math.sqrt(dx * dx + dy * dy);
+        if(dist < 150){
+          ctx.strokeStyle = `rgba(34,211,238,${0.16 * (1 - dist / 150)})`;
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.moveTo(a.x, a.y);
+          ctx.lineTo(b.x, b.y);
+          ctx.stroke();
+        }
+      }
+    }
+
+    // Draw the nodes themselves
+    ctx.fillStyle = 'rgba(157,213,228,0.6)';
+    for(const n of nodes){
+      ctx.beginPath();
+      ctx.arc(n.x, n.y, 1.7, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    if(!reduceMotion) requestAnimationFrame(frame);
+  }
+
+  resize();
+  frame();
+  window.addEventListener('resize', () => {
+    resize();
+    if(reduceMotion) frame(); // redraw a single static frame at the new size
+  });
+})();
+
+/* =========================================================
+   3. Scroll-reveal + metric count-up
+      Single IntersectionObserver drives both: fade/slide-in for
+      any .reveal element, plus an animated count-up for metrics
+      that carry a data-target value.
+   ========================================================= */
+(function initRevealAndCounters(){
+  function animateCount(el){
+    const target = parseFloat(el.dataset.target);
+    const decimals = parseInt(el.dataset.decimals || '0', 10);
+    const unitEl = el.querySelector('.unit');
+    const unitHTML = unitEl ? unitEl.outerHTML : '';
+
+    if(reduceMotion){
+      el.innerHTML = target.toFixed(decimals) + unitHTML;
+      return;
+    }
+
+    const duration = 1100;
+    const start = performance.now();
+
+    function step(now){
+      const progress = Math.min((now - start) / duration, 1);
+      const eased = 1 - Math.pow(1 - progress, 3); // ease-out cubic
+      el.innerHTML = (target * eased).toFixed(decimals) + unitHTML;
+      if(progress < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+
+  const targets = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if(!entry.isIntersecting) return;
+      entry.target.classList.add('visible');
+      const counter = entry.target.querySelector('[data-target]');
+      if(counter) animateCount(counter);
+      observer.unobserve(entry.target);
+    });
+  }, { threshold: 0.15 });
+
+  targets.forEach((el) => observer.observe(el));
+})();
+
+/* =========================================================
+   4. Sticky nav — solidify background after scrolling,
+      highlight the link for whichever section is in view
+   ========================================================= */
+(function initNavBehaviour(){
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 8);
+  }, { passive: true });
+
+  const navLinks = document.querySelectorAll('.nav-link');
+  const sections = document.querySelectorAll('main section[id], header#top');
+
+  const sectionObserver = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if(!entry.isIntersecting) return;
+      navLinks.forEach((link) => link.classList.remove('active'));
+      const match = document.querySelector(`.nav-link[href="#${entry.target.id}"]`);
+      if(match) match.classList.add('active');
+    });
+  }, { rootMargin: '-45% 0px -50% 0px' });
+
+  sections.forEach((s) => sectionObserver.observe(s));
+})();
+
+/* =========================================================
+   5. Mobile nav toggle
+   ========================================================= */
+(function initMobileNav(){
+  const toggle = document.getElementById('nav-toggle');
+  const panel = document.getElementById('nav-panel');
+  if(!toggle || !panel) return;
+
+  toggle.addEventListener('click', () => {
+    const isOpen = panel.classList.toggle('open');
+    toggle.setAttribute('aria-expanded', String(isOpen));
+  });
+
+  panel.querySelectorAll('a').forEach((link) => {
+    link.addEventListener('click', () => {
+      panel.classList.remove('open');
+      toggle.setAttribute('aria-expanded', 'false');
+    });
+  });
+})();
+</script>
+
+</body>
+</html>
